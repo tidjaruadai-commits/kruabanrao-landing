@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ครัวบ้านเรา — อาหารไทยแท้</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Apple design system — DESIGN.md */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:        #0066cc;
+      --primary-focus:  #0071e3;
+      --primary-dark:   #2997ff;
+      --ink:            #1d1d1f;
+      --ink-80:         #333333;
+      --ink-48:         #7a7a7a;
+      --body-muted:     #cccccc;
+      --canvas:         #ffffff;
+      --parchment:      #f5f5f7;
+      --pearl:          #fafafc;
+      --tile-1:         #272729;
+      --tile-2:         #2a2a2c;
+      --tile-3:         #1d1d1f;
+      --black:          #000000;
+      --hairline:       #e0e0e0;
+      --divider-soft:   #f0f0f0;
+      --chip-gray:      rgba(210,210,215,0.64);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.47;
+      letter-spacing: -0.374px;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── GLOBAL NAV ─── */
+    .global-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 44px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 9999;
+    }
+    .global-nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: -0.12px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .global-nav a:hover { color: #fff; }
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff !important;
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px !important;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .t-hero {
+      font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.28px;
+    }
+    .t-display {
+      font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .t-display-md {
+      font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 600;
+      line-height: 1.47;
+      letter-spacing: -0.374px;
+    }
+    .t-lead {
+      font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: 0.196px;
+    }
+    .t-tagline {
+      font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.19;
+      letter-spacing: 0.231px;
+    }
+    .t-body-strong {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.374px;
+    }
+    .t-caption {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.43;
+      letter-spacing: -0.224px;
+    }
+    .t-fine {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.12px;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.374px;
+      line-height: 1;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary:active { transform: scale(0.95); }
+    .btn-primary:hover { background: var(--primary-focus); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary);
+      font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.374px;
+      line-height: 1;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-secondary:active { transform: scale(0.95); }
+    .btn-secondary:hover { background: rgba(0,102,204,0.06); }
+
+    .btn-primary-dark {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.374px;
+      line-height: 1;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary-dark:active { transform: scale(0.95); }
+    .btn-secondary-dark {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary-dark);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.374px;
+      line-height: 1;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: 1px solid var(--primary-dark);
+      cursor: pointer;
+    }
+    .btn-secondary-dark:active { transform: scale(0.95); }
+
+    /* ─── TILES ─── */
+    .tile {
+      width: 100%;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .tile-light  { background: var(--canvas);    color: var(--ink); }
+    .tile-parch  { background: var(--parchment); color: var(--ink); }
+    .tile-dark   { background: var(--tile-1);    color: #fff; }
+    .tile-dark-2 { background: var(--tile-2);    color: #fff; }
+    .tile-dark-3 { background: var(--tile-3);    color: #fff; }
+
+    /* ─── STORE CARD ─── */
+    .store-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .store-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0;
+    }
+
+    /* ─── PRODUCT TILE HERO IMAGE ─── */
+    .hero-img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      box-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0;
+    }
+
+    /* ─── LINK ─── */
+    .link { color: var(--primary); text-decoration: none; }
+    .link:hover { text-decoration: underline; }
+    .link-dark { color: var(--primary-dark); text-decoration: none; }
+    .link-dark:hover { text-decoration: underline; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--parchment);
+      color: var(--ink-80);
+      padding: 48px 24px;
+    }
+
+    /* ─── MOBILE NAV ─── */
+    #mobileMenu {
+      display: none;
+      position: fixed;
+      top: 44px; left: 0; right: 0;
+      background: rgba(0,0,0,0.95);
+      padding: 16px 22px 24px;
+      z-index: 9998;
+    }
+    #mobileMenu a {
+      display: block;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      letter-spacing: -0.224px;
+    }
+    #mobileMenu a:last-child { border-bottom: none; }
+    #mobileMenu .mob-cta {
+      margin-top: 16px;
+      display: block;
+      text-align: center;
+      background: var(--primary);
+      color: #fff !important;
+      border-radius: 9999px;
+      padding: 11px 22px;
+      border: none;
+    }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger svg { width: 18px; height: 18px; }
+
+    @media (max-width: 833px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .tile { padding: 64px 20px; }
+    }
+    @media (max-width: 640px) {
+      .tile { padding: 48px 16px; }
+      .t-hero { font-size: 34px; }
+    }
+    @media (max-width: 419px) {
+      .t-hero { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ GLOBAL NAV ═══════════════════════════════ -->
+  <nav class="global-nav">
+    <a href="#" class="nav-logo">ครัวบ้านเรา</a>
+
+    <ul class="nav-links" style="list-style:none;">
+      <li><a href="#menu">เมนู</a></li>
+      <li><a href="#features">เกี่ยวกับเรา</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+      <li><a href="#order" class="nav-cta">สั่งอาหาร</a></li>
+    </ul>
+
+    <button class="hamburger" id="menuBtn" aria-label="เมนู">
+      <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu">
+    <a href="#menu"     onclick="closeMob()">เมนู</a>
+    <a href="#features" onclick="closeMob()">เกี่ยวกับเรา</a>
+    <a href="#contact"  onclick="closeMob()">ติดต่อ</a>
+    <a href="#order" class="mob-cta" onclick="closeMob()">สั่งอาหาร</a>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO TILE (DARK) ═══════════════════════════════ -->
+  <section class="tile tile-dark" id="order" style="padding-top: 120px; padding-bottom: 0; overflow: hidden;">
+    <div style="max-width:980px; margin:0 auto;">
+      <p class="t-tagline" style="color:var(--body-muted); margin-bottom:8px;">อาหารไทยแท้ · รสชาติต้นตำรับ</p>
+      <h1 class="t-hero" style="color:#fff; margin-bottom:16px;">
+        อร่อยทุกคำ<br/>สไตล์บ้านเรา
+      </h1>
+      <p class="t-lead" style="color:var(--body-muted); margin-bottom:32px; max-width:560px; margin-left:auto; margin-right:auto;">
+        สืบทอดสูตรมากว่า 30 ปี วัตถุดิบสดจากตลาดท้องถิ่นทุกเช้า
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:64px;">
+        <a href="#menu" class="btn-primary-dark">สั่งอาหารเลย</a>
+        <a href="#menu" class="btn-secondary-dark">ดูเมนูทั้งหมด</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=85"
+         alt="อาหารไทย" class="hero-img"
+         style="display:block; max-height:420px;" />
+  </section>
+
+  <!-- ═══════════════════════════════ STATS TILE (LIGHT) ═══════════════════════════════ -->
+  <section class="tile tile-light" id="features">
+    <div style="max-width:980px; margin:0 auto; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:40px; text-align:center;">
+      <div>
+        <p class="t-display" style="color:var(--primary);">30+</p>
+        <p class="t-tagline" style="margin-top:4px;">ปีประสบการณ์</p>
+        <p class="t-caption" style="color:var(--ink-48); margin-top:6px;">สูตรที่สืบทอดจากรุ่นสู่รุ่น</p>
+      </div>
+      <div>
+        <p class="t-display" style="color:var(--primary);">50+</p>
+        <p class="t-tagline" style="margin-top:4px;">เมนูหลากหลาย</p>
+        <p class="t-caption" style="color:var(--ink-48); margin-top:6px;">ทั้งอาหารคาวและของหวาน</p>
+      </div>
+      <div>
+        <p class="t-display" style="color:var(--primary);">4.9★</p>
+        <p class="t-tagline" style="margin-top:4px;">คะแนนรีวิว</p>
+        <p class="t-caption" style="color:var(--ink-48); margin-top:6px;">จากลูกค้ากว่า 2,000 รีวิว</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ MENU TILE (PARCHMENT) ═══════════════════════════════ -->
+  <section class="tile tile-parch" id="menu">
+    <div style="max-width:1068px; margin:0 auto;">
+      <p class="t-tagline" style="color:var(--ink-48); margin-bottom:6px;">Our Specialties</p>
+      <h2 class="t-display" style="margin-bottom:12px;">เมนูแนะนำ</h2>
+      <p style="color:var(--ink-48); margin-bottom:48px;">จานโปรดที่ลูกค้าสั่งบ่อยที่สุด</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; text-align:left;">
+
+        <!-- Card 1 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="ผัดไทยกุ้งสด" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">อาหารจานเดียว</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">ผัดไทยกุ้งสด</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿120</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">เส้นจันท์ผัดกับกุ้งแม่น้ำสด ไข่ไก่ ถั่วงอก เต้าหู้</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80" alt="ต้มยำกุ้ง" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">ต้ม · แกง</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">ต้มยำกุ้งน้ำข้น</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿160</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">กุ้งสด เห็ด ข่า ตะไคร้ ใบมะกรูด รสจัดจ้าน</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="ข้าวผัดหมูกรอบ" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">ข้าว</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">ข้าวผัดหมูกรอบ</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿85</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">ข้าวหอมมะลิ หมูกรอบ กระเทียม ไข่ดาว ผักสด</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="แกงเขียวหวาน" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">ต้ม · แกง</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">แกงเขียวหวานไก่</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿110</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">ไก่นุ่ม กะทิสด มะเขือเปราะ พริกชี้ฟ้า ใบโหระพา</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" alt="ส้มตำไทย" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">ยำ · สลัด</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">ส้มตำไทย</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿70</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">มะละกอสด ถั่วลิสงคั่ว กุ้งแห้ง มะเขือเทศ รสเปรี้ยว</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="store-card">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=80" alt="มะม่วงข้าวเหนียว" />
+          <span class="t-caption" style="color:var(--ink-48); margin-bottom:4px; display:block;">ของหวาน</span>
+          <p class="t-body-strong" style="margin-bottom:4px;">มะม่วงข้าวเหนียว</p>
+          <p style="color:var(--ink-48); font-size:17px; margin-bottom:12px;">฿90</p>
+          <p class="t-caption" style="color:var(--ink-48); margin-bottom:16px;">ข้าวเหนียวมูนกะทิสด มะม่วงน้ำดอกไม้สุก</p>
+          <a href="#" class="link t-caption" style="margin-top:auto;">เพิ่มลงตะกร้า →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STORY TILE (DARK) ═══════════════════════════════ -->
+  <section class="tile tile-dark">
+    <div style="max-width:720px; margin:0 auto;">
+      <p class="t-tagline" style="color:var(--body-muted); margin-bottom:12px;">เรื่องราวของเรา</p>
+      <h2 class="t-display" style="color:#fff; margin-bottom:20px;">
+        "อาหารไทยแท้<br/>ที่ทำด้วยหัวใจ"
+      </h2>
+      <p style="color:var(--body-muted); max-width:540px; margin:0 auto 32px;">
+        เราเริ่มต้นจากครัวเล็ก ๆ ในกรุงเทพฯ ด้วยความตั้งใจที่จะรักษาสูตรอาหารไทยดั้งเดิมให้คงอยู่
+        วัตถุดิบทุกชิ้นคัดสรรสดใหม่ทุกวัน เชฟของเรามีประสบการณ์กว่า 20 ปี
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="#contact" class="btn-primary-dark">ติดต่อเรา</a>
+        <a href="#menu" class="btn-secondary-dark">ดูเมนูทั้งหมด</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80"
+         alt="ครัวบ้านเรา"
+         style="display:block; width:100%; max-height:400px; object-fit:cover; margin-top:64px;
+                box-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0;" />
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT TILE (LIGHT) ═══════════════════════════════ -->
+  <section class="tile tile-light" id="contact">
+    <div style="max-width:980px; margin:0 auto;">
+      <p class="t-tagline" style="color:var(--ink-48); margin-bottom:6px;">Find Us</p>
+      <h2 class="t-display" style="margin-bottom:12px;">ติดต่อเรา</h2>
+      <p style="color:var(--ink-48); margin-bottom:48px;">ยินดีต้อนรับทุกวัน ไม่เว้นวันหยุด</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; text-align:left; align-items:start;">
+
+        <!-- Info -->
+        <div style="display:flex; flex-direction:column; gap:28px;">
+          <div>
+            <p class="t-body-strong" style="margin-bottom:4px;">ที่อยู่</p>
+            <p style="color:var(--ink-48);">123 ถนนสุขุมวิท แขวงคลองเตย<br/>เขตคลองเตย กรุงเทพมหานคร 10110</p>
+          </div>
+          <div>
+            <p class="t-body-strong" style="margin-bottom:4px;">เวลาเปิด-ปิด</p>
+            <p style="color:var(--ink-48);">จันทร์ – ศุกร์: 10:00 – 21:00 น.</p>
+            <p style="color:var(--ink-48);">เสาร์ – อาทิตย์: 09:00 – 22:00 น.</p>
+          </div>
+          <div>
+            <p class="t-body-strong" style="margin-bottom:4px;">โทรศัพท์</p>
+            <a href="tel:+6621234567" class="link">02-123-4567</a>
+          </div>
+          <div>
+            <p class="t-body-strong" style="margin-bottom:4px;">LINE Official</p>
+            <a href="#" class="link">@kruabanrao</a>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:4px;">
+            <a href="#" style="width:36px;height:36px;border-radius:9999px;background:var(--parchment);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;">f</a>
+            <a href="#" style="width:36px;height:36px;border-radius:9999px;background:var(--parchment);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" style="width:36px;height:36px;border-radius:9999px;background:var(--parchment);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div style="border-radius:18px; overflow:hidden; border:1px solid var(--hairline); height:360px;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.5!2d100.5612!3d13.7256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQzJzMyLjIiTiAxMDDCsDMzJzQwLjMiRQ!5e0!3m2!1sth!2sth!4v1680000000000"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div style="max-width:980px; margin:0 auto;">
+      <div style="border-bottom:1px solid var(--hairline); padding-bottom:24px; margin-bottom:24px; display:flex; gap:40px; flex-wrap:wrap;">
+        <div style="min-width:140px;">
+          <p class="t-caption" style="font-weight:600; color:var(--ink); margin-bottom:12px;">ครัวบ้านเรา</p>
+          <p class="t-fine" style="color:var(--ink-48);">อาหารไทยแท้ รสชาติต้นตำรับ</p>
+        </div>
+        <div style="min-width:120px;">
+          <p class="t-caption" style="font-weight:600; color:var(--ink); margin-bottom:12px;">บริการ</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+            <li><a href="#menu"    class="link t-fine">เมนูอาหาร</a></li>
+            <li><a href="#order"   class="link t-fine">สั่งอาหาร</a></li>
+            <li><a href="#contact" class="link t-fine">จองโต๊ะ</a></li>
+          </ul>
+        </div>
+        <div style="min-width:120px;">
+          <p class="t-caption" style="font-weight:600; color:var(--ink); margin-bottom:12px;">ติดต่อ</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+            <li><a href="tel:+6621234567" class="link t-fine">02-123-4567</a></li>
+            <li><a href="#" class="link t-fine">LINE: @kruabanrao</a></li>
+            <li><a href="#contact" class="link t-fine">ดูแผนที่</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <p class="t-fine" style="color:var(--ink-48);">Copyright © 2026 ครัวบ้านเรา. สงวนลิขสิทธิ์.</p>
+        <div style="display:flex; gap:16px;">
+          <a href="#" class="t-fine" style="color:var(--ink-48); text-decoration:none;">นโยบายความเป็นส่วนตัว</a>
+          <a href="#" class="t-fine" style="color:var(--ink-48); text-decoration:none;">เงื่อนไขการใช้งาน</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const mob = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      mob.style.display = mob.style.display === 'block' ? 'none' : 'block';
+    });
+    function closeMob() { mob.style.display = 'none'; }
+  </script>
+
+</body>
+</html>
